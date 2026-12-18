@@ -1,0 +1,7 @@
+# vendor/qcom/opensource/usb/hal/Usb.cpp:isDisplayOff() reads
+# /sys/class/backlight/panel0-backlight/brightness
+r_dir_file(vendor_hal_usb_qti, sysfs_backlight)
+
+# Usb.cpp:930 opendir("/sys/class/udc") on gadget-remove; sm8550
+# policy grants only `search`, opendir also needs `read`
+allow vendor_hal_usb_qti sysfs_udc:dir r_dir_perms;
