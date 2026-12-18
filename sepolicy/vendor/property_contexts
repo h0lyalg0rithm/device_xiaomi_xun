@@ -35,6 +35,7 @@ vendor.hbm.enable                            u:object_r:vendor_displayfeature_pr
 # Sensors
 vendor.lsccm.alsdata       u:object_r:vendor_als_prop:s0
 vendor.lsccm.alsdatacct    u:object_r:vendor_als_prop:s0
+persist.vendor.camera.als.scene    u:object_r:vendor_als_prop:s0
 
 # Thermal
 vendor.sys.thermal.data.path    u:object_r:vendor_thermal_normal_prop:s0
