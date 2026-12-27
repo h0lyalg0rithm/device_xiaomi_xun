@@ -83,6 +83,20 @@ on post-fs
 on late-fs
     mount_all --late
 
+    # ZRAM compressed swap, sized at runtime from total RAM
+    # (QTI rule: 75% of RAM up to 2GB devices, else 50%, cap 4GB).
+    # The post_boot fallback races module loading and only runs at
+    # sys.boot_completed, which can leave Total swap at 0kB.
+    start vendor.zram-setup
+
+service vendor.zram-setup /vendor/bin/sh /vendor/bin/init.xun.zram.sh
+    class late_start
+    user root
+    group root system wakelock graphics
+    seclabel u:r:vendor_qti_init_shell:s0
+    disabled
+    oneshot
+
 on post-fs-data
     mkdir /vendor/data/tombstones 0771 system system
     mkdir /data/vendor/wlan_logs 0770 system wifi
