@@ -2,3 +2,11 @@ on boot
     # Touchpanel
     chmod 0660 /proc/tp_gesture
     chown system system /proc/tp_gesture
+
+on property:sys.boot_completed=1
+    # DT2W: tp_gesture may probe after the "on boot" block ran (late
+    # module load), leaving /proc/tp_gesture root-owned. Re-apply so
+    # the Power HAL can write it.
+    chown system system /proc/tp_gesture
+    chmod 0664 /proc/tp_gesture
+    restorecon /proc/tp_gesture
